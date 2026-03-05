@@ -1,0 +1,28 @@
+{
+  "global": {
+    "start_symbol": "<start>",
+    "code_root": "/home/luiggi/persos/fuzzer/tests/simple_grammar",
+    "start_context": "STARTING_POINT: "
+  },
+  "terminal_symbols": {
+    "<number>": {
+      "class": "Number"
+    }
+  },
+  "grammar": {
+    "<start>": [
+      {
+        "expand": "<expr>"
+      }
+    ],
+    "<expr>": [
+      {
+        "expand": "<number>"
+      },
+      "+",
+      {
+        "expand": "<number>"
+      }
+    ]
+  }
+}

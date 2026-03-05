@@ -1,0 +1,50 @@
+{
+  "global": {
+    "start_symbol": "<start>",
+    "code_root": "/home/luiggi/persos/fuzzer/tests/resources/simple_grammar",
+    "start_context": "STARTING_POINT: "
+  },
+  "terminal_symbols": {
+    "<number>": {
+      "class": "Number"
+    }
+  },
+  "grammar": {
+    "<start>": [
+      {
+        "expand": "<expr>"
+      }
+    ],
+    "<expr>": [
+      [
+        {
+          "expand": "<number>",
+          "params": {
+            "positive_only": true
+          }
+        },
+        "+",
+        {
+          "expand": "<expr>"
+        }
+      ],
+      [
+        {
+          "expand": "<number>",
+          "params": {
+            "positive_only": true
+          }
+        },
+        "x",
+        {
+          "expand": "<expr>"
+        }
+      ],
+      [
+        {
+          "expand": "<number>"
+        }
+      ]
+    ]
+  }
+}

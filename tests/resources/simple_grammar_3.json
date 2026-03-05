@@ -1,0 +1,96 @@
+{
+  "global": {
+    "start_symbol": "<start>",
+    "code_root": "/home/luiggi/persos/fuzzer/tests/resources/simple_grammar",
+    "start_context": "STARTING_POINT: "
+  },
+  "terminal_symbols": {
+    "<number>": {
+      "class": "Number"
+    }
+  },
+  "grammar": {
+    "<start>": [
+      {
+        "expand": "<expr>"
+      },
+      {
+        "expand": "<operator>"
+      },
+      {
+        "expand": "<expr>"
+      }
+    ],
+    "<expr>": [
+      [
+        {
+          "expand": "<func>"
+        },
+        {
+          "expand": "<expr>"
+        },
+        ")"
+      ],
+      [
+        {
+          "expand": "<number>"
+        },
+        {
+          "expand": "<operator>"
+        },
+        {
+          "expand": "<expr>"
+        }
+      ],
+      [
+        "(",
+        {
+          "expand": "<number>"
+        },
+        {
+          "expand": "<operator>"
+        },
+        {
+          "expand": "<expr>"
+        },
+        ")"
+      ],
+      [
+        {
+          "expand": "<number>"
+        },
+        {
+          "expand": "<operator>"
+        },
+        {
+          "expand": "<number>"
+        }
+      ]
+    ],
+    "<operator>": [
+      [
+        "-"
+      ],
+      [
+        "+"
+      ],
+      [
+        "x"
+      ],
+      [
+        "/"
+      ]
+    ],
+    "<func>": [
+      [
+        "cos("
+      ],
+      [
+        "sin("
+      ],
+      [
+        "exp("
+      ]
+    ]
+  }
+}

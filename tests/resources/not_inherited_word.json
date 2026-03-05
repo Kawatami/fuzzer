@@ -1,0 +1,34 @@
+{
+  "global": {
+    "start_symbol": "<start>",
+    "code_root": "/home/luiggi/persos/fuzzer/tests/resources/not_inherited"
+  },
+  "terminal_symbols": {
+    "<number>": {
+    }
+  },
+  "grammar": {
+    "<start>": [
+      {
+        "expand": "<expr>"
+      }
+    ],
+    "<expr>": [
+      [
+        {
+          "expand": "<number>",
+          "class": "NotInherited"
+        },
+        "+",
+        "<number>"
+      ],
+      [
+        {
+          "expand": "<number>"
+        },
+        "x",
+        "<number>"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "global": {
+    "start_symbol": "<base>",
+    "code_root": "/home/luiggi/persos/fuzzer/tests/resources/simple_grammar",
+    "start_context": "STARTING_POINT: "
+  },
+  "terminal_symbols": {
+    "<number>": {
+      "class": "Number"
+    },
+    "<lorem>": {
+      "class": "LoremIpsum"
+    }
+  },
+  "grammar": {
+    "<base>": [
+      "{",
+      {
+        "expand": "<content>"
+      },
+      "}"
+    ],
+    "<content>": [
+      [
+        {
+          "expand": "<key_value>"
+        },
+        ",",
+        {
+          "expand": "<content>"
+        }
+      ],
+      [
+        {
+          "expand": "<key_value>"
+        }
+      ]
+    ],
+    "<key_value>": [
+      [
+        "\n",
+        {
+          "expand": "<lorem>",
+          "call_params": {
+            "single_word": true
+          }
+        },
+        ":",
+        {
+          "expand": "<data>"
+        }
+      ]
+    ],
+    "<data>": [
+      [
+        {
+          "expand": "<list_number>"
+        }
+      ],
+      [
+        {
+          "expand": "<lorem>"
+        }
+      ],
+      [
+        {
+          "expand": "<base>"
+        }
+      ]
+    ],
+    "<list_number>": [
+      [
+        "\n[",
+        {
+          "expand": "<numbers>"
+        },
+        "\n]"
+      ]
+    ],
+    "<numbers>": [
+      [
+        {
+          "expand": "<number>"
+        },
+        ",\n",
+        {
+          "expand": "<numbers>"
+        }
+      ],
+      [
+        {
+          "expand": "<number>"
+        }
+      ]
+    ]
+  }
+}
