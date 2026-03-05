@@ -1,0 +1,39 @@
+{
+  "global": {
+    "start_symbol": "<start>",
+    "node_root": "/home/luiggi/persos/fuzzer/tests/simple_grammar"
+  },
+  "terminal_symbols": {
+    "<number>": {
+    }
+  },
+  "grammar": {
+    "<start>": [
+      {
+        "expand": "<expr>"
+      }
+    ],
+    "<expr>": [
+      [
+        {
+          "expand": "<number>",
+          "params": {
+            "positive_only": true
+          }
+        },
+        "+",
+        "<number>"
+      ],
+      [
+        {
+          "expand": "<number>",
+          "params": {
+            "positive_only": true
+          }
+        },
+        3.3,
+        "<number>"
+      ]
+    ]
+  }
+}
